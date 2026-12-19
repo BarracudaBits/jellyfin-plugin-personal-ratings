@@ -1,0 +1,20 @@
+[
+  {
+    "guid": "8f589e59-b89d-4fab-9b0b-3ee2dd4aa81f",
+    "name": "Personal Ratings",
+    "owner": "BarracudaBits",
+    "category": "General",
+    "overview": "Private ratings, ranked lists and CSV tools for Jellyfin Web.",
+    "description": "Rate movies, series and episodes, filter your collection and customize your poster badges.",
+    "versions": [
+      {
+        "version": "1.0.0",
+        "targetAbi": "12.0.0.0",
+        "changelog": "First standalone build with per-user settings, filters, statistics and CSV preview.",
+        "timestamp": "2026-12-19T23:37:00Z",
+        "sourceUrl": "https://github.com/BarracudaBits/jellyfin-plugin-personal-ratings/releases/download/v1.0.0/Personal-Ratings-1.0.0.zip",
+        "checksum": "ed177a9cd577693890955bf8c01f2057"
+      }
+    ]
+  }
+]

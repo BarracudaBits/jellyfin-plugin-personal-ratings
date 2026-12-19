@@ -1,0 +1,39 @@
+<div id="prAdmin" data-role="page" class="page type-interior pluginConfigurationPage">
+<div data-role="content"><div class="content-primary">
+<form id="prAdminForm">
+<h2>Personal Ratings</h2>
+<p id="praHint"></p>
+<label class="checkboxContainer"><input is="emby-checkbox" type="checkbox" name="EnableWeb"><span id="praWeb"></span></label>
+<label class="checkboxContainer"><input is="emby-checkbox" type="checkbox" name="AllowImport"><span id="praIn"></span></label>
+<label class="checkboxContainer"><input is="emby-checkbox" type="checkbox" name="AllowExport"><span id="praOut"></span></label>
+<button is="emby-button" type="submit" class="raised button-submit block"><span id="praSave"></span></button>
+<p role="status"></p>
+</form>
+</div></div>
+<script>
+(function(){
+const form=document.getElementById('prAdminForm'),id='8f589e59-b89d-4fab-9b0b-3ee2dd4aa81f';
+const de=(document.documentElement.lang||navigator.language).startsWith('de');
+const msg=form.querySelector('p[role]');
+let config;
+for(const [key,en,german] of [
+['Hint','Server defaults. Open the star in Jellyfin Web for your own preferences. Reload the browser after changing web integration.','Serveroptionen. Persönliche Einstellungen findest du über den Stern in Jellyfin Web. Nach Änderungen an der Webintegration die Seite neu laden.'],
+['Web','Enable Jellyfin Web integration','In Jellyfin Web anzeigen'],
+['In','Allow CSV imports for the signed-in account','CSV-Import ins eigene Konto erlauben'],
+['Out','Show CSV export for personal ratings','CSV-Export eigener Bewertungen anzeigen'],
+['Save','Save','Speichern']])form.querySelector('#pra'+key).textContent=de?german:en;
+const boxes=[...form.querySelectorAll('input[type=checkbox]')];
+form.closest('.page').addEventListener('pageshow',load);
+async function load(){
+try{config=await ApiClient.getPluginConfiguration(id);boxes.forEach(b=>b.checked=config[b.name]!==false)}
+catch(e){msg.textContent=e.message||'Error'}
+}
+form.onsubmit=async e=>{
+e.preventDefault();if(!config)return;
+boxes.forEach(b=>config[b.name]=b.checked);
+try{await ApiClient.updatePluginConfiguration(id,config);msg.textContent=de?'Gespeichert':'Saved'}
+catch(err){msg.textContent=err.message||'Error'}
+};
+load();
+})();
+</script></div>

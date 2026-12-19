@@ -1,0 +1,14 @@
+{
+  "guid": "8f589e59-b89d-4fab-9b0b-3ee2dd4aa81f",
+  "name": "Personal Ratings",
+  "owner": "BarracudaBits",
+  "category": "General",
+  "version": "1.0.0",
+  "targetAbi": "12.0.0.0",
+  "timestamp": "2026-12-19T23:37:00Z",
+  "overview": "Private ratings, ranked lists and CSV tools for Jellyfin Web.",
+  "description": "Rate movies, series and episodes, filter your collection and customize your poster badges.",
+  "changelog": "First standalone build with per-user settings, filters, statistics and CSV preview.",
+  "assemblies": ["BarracudaBits.PersonalRatings.dll"],
+  "status": "Active"
+}
