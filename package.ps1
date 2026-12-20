@@ -9,12 +9,12 @@ $assemblyVersion=[Reflection.AssemblyName]::GetAssemblyName((Resolve-Path $dll).
 if ($meta.version -ne $assemblyVersion.ToString()) {
     throw "Jellyfin metadata version $($meta.version) must match assembly version $assemblyVersion"
 }
-$displayVersion=if ($assemblyVersion.Revision -eq 0) { $assemblyVersion.ToString(3) } else { $assemblyVersion.ToString() }
-$archive="Personal-Ratings-$displayVersion.zip"
+$archive="Personal-Ratings-$($meta.version).zip"
 $zip=Join-Path $OutDir $archive
-Compress-Archive -LiteralPath 'src/bin/Release/net10.0/BarracudaBits.PersonalRatings.dll','LICENSE','meta.json' -DestinationPath $zip -Force
+Compress-Archive -LiteralPath 'src/bin/Release/net10.0/BarracudaBits.PersonalRatings.dll','LICENSE','meta.json','personal-ratings.png' -DestinationPath $zip -Force
 $hash=(Get-FileHash $zip -Algorithm SHA256).Hash
 "$hash  $archive" | Set-Content "$zip.sha256" -Encoding ascii
+Copy-Item personal-ratings.png $OutDir -Force
 if($BaseUrl){
     if($BaseUrl -notmatch '^https?://[^/]+') {throw 'Expected HTTP or HTTPS base URL'}
     $version=[ordered]@{
@@ -32,6 +32,7 @@ if($BaseUrl){
         category=$meta.category
         overview=$meta.overview
         description=$meta.description
+        imageUrl=$BaseUrl.TrimEnd('/')+'/personal-ratings.png'
         versions=@($version)
     }
     ConvertTo-Json -InputObject @($entry) -Depth 6 | Set-Content (Join-Path $OutDir 'manifest.json') -Encoding utf8

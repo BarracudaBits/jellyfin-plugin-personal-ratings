@@ -4,7 +4,7 @@ using System.Text.RegularExpressions;
 namespace PersonalRatings;
 
 public sealed record Preferences(decimal Step = 0.1m, string Color = "#ffce61",
-    string Badges = "hover", string Corner = "top-right", string Style = "star",
+    string Badges = "hover", string Corner = "top-left", string Style = "star",
     string Order = "high", string Theme = "auto", string Language = "auto")
 {
     public bool Valid() => Step is 0.1m or 0.5m or 1m

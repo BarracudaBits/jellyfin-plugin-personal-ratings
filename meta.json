@@ -5,12 +5,13 @@
   "category": "General",
   "version": "1.0.3.0",
   "targetAbi": "12.0.0.0",
-  "timestamp": "2026-12-20T00:19:50Z",
+  "timestamp": "2026-12-20T00:27:21Z",
   "overview": "Private ratings, ranked lists and CSV tools for Jellyfin Web.",
   "description": "Rate movies, series and episodes, filter your collection and customize your poster badges.",
-  "changelog": "Fix disable and uninstall in Jellyfin by matching the package and assembly versions. Match the toolbar hover style and show a Personal Ratings tooltip.",
+  "changelog": "Fix plugin management, match the toolbar hover style, add plugin artwork and default new poster badges to the top left.",
   "assemblies": [
     "BarracudaBits.PersonalRatings.dll"
   ],
-  "status": "Active"
+  "status": "Active",
+  "imagePath": "personal-ratings.png"
 }

@@ -18,3 +18,4 @@ Check(Query(new Selection(Search:"movie 25001")).GetProperty("Total").GetInt32()
 Check(!new Selection(Min:9,Max:7).Valid && !new Selection(Limit:501).Valid,"Invalid queries");
 Check(EndpointsController.ValidScore(null) && EndpointsController.ValidScore(8.7) && !EndpointsController.ValidScore(8.72) && !EndpointsController.ValidScore(11),"Rating bounds and precision");
 Check(new Preferences().Valid() && !new Preferences(Color:"red").Valid() && !new Preferences(Step:2).Valid(),"Preferences");
+Check(new Preferences().Corner=="top-left" && new Preferences(Corner:"top-right").Valid(),"Default poster badge and existing corner choice");
