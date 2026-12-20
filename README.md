@@ -60,7 +60,7 @@ In this example, the community gave *Northlight* **7.3**. Your gold star shows *
 
 Open the **outline star** in the header and choose **Library**. Looking for a film you loved? Set the minimum to **8**, sort by **Highest first** and choose **Apply**. For a shorter list, choose **Top 10**. Expand the distribution to see how often you use each score.
 
-![The Library panel ranks four sample films and shows their rating distribution](docs/library.png)
+![The Library panel ranks four sample films and shows their rating distribution](docs/library-panel.png)
 
 Filters, statistics and sorting run inside the Personal Ratings panel. Your usual Jellyfin library order stays as you left it.
 
@@ -69,7 +69,7 @@ Filters, statistics and sorting run inside the Personal Ratings panel. Your usua
 
 New accounts start with badges in the **top-left corner**. Existing preferences are preserved. Open **Settings** to choose a corner, change the star color or show only the number. Keep badges visible, reveal them on hover or keyboard focus, or switch them off. Touch-only screens show hover badges continuously. The interface follows the web client language with English and German overrides.
 
-![Settings for scoring steps, badge placement, display style, theme and language](docs/settings.png)
+![Settings for scoring steps, badge placement, display style, theme and language](docs/settings-panel.png)
 
 </details>
 
