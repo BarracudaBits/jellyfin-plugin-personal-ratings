@@ -8,6 +8,14 @@
     "description": "Rate movies, series and episodes, filter your collection and customize your poster badges.",
     "versions": [
       {
+        "version": "1.0.2",
+        "targetAbi": "12.0.0.0",
+        "changelog": "Use a smaller outline star in the header, aligned with the Jellyfin toolbar. The gold rating star on title pages stays unchanged.",
+        "timestamp": "2026-12-20T00:10:55Z",
+        "sourceUrl": "https://raw.githubusercontent.com/BarracudaBits/jellyfin-plugin-personal-ratings/c60ca6e4fb6718dc214cce3c23fb09965d900116/packages/Personal-Ratings-1.0.2.zip",
+        "checksum": "1b1e1803484ba82da810979d06f1cc94"
+      },
+      {
         "version": "1.0.1",
         "targetAbi": "12.0.0.0",
         "changelog": "Match the native rating star, align detail scores and improve mobile spacing.",
