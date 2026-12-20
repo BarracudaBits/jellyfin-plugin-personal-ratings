@@ -24,7 +24,16 @@ const star=p=>{
 };
 export function mark(p,item,action,cls='') {
     const b=btn('',action,'pr-mark '+cls);
-    if(p.Style!=='number') b.append(star(p));
+    const detail=b.classList.contains('pr-detail');
+    if(detail)b.classList.add('mediaInfoItem');
+    if(p.Style!=='number'){
+        if(detail){
+            const icon=el('span','material-icons starIcon star');
+            icon.setAttribute('aria-hidden','true');
+            icon.style.setProperty('--pr-color',p.Color);
+            b.append(icon);
+        }else b.append(star(p));
+    }
     b.append(String(item.Score ?? '–')+(p.Style==='pill'?'/10':''));
     b.title=translate(p.Language)('rate')+' · '+item.Title+' · '+(item.Score ?? '–');
     b.setAttribute('aria-label',b.title);
@@ -266,5 +275,6 @@ export function interfaceFor(profile,request,update,refresh,details){
     }
     return {picker,open};
 }
+
 
 

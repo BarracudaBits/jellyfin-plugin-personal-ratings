@@ -79,7 +79,13 @@ function sync(){
     function attach(host,id,poster){
         if(!host||!/^[a-f0-9]{32}$/.test(id))return;
         const old=host.querySelector(':scope > [data-pr]');
-        if(old?.dataset.pr===id)return;
+        if(old?.dataset.pr===id){
+            if(!poster){
+                const community=host.querySelector(':scope > .starRatingContainer, :scope > .communityRating');
+                if(community && community.nextElementSibling!==old)community.after(old);
+            }
+            return;
+        }
         old?.remove();
         if(!s.cache.has(id)){
             if(!s.pending.has(id)&&missing.size<120)missing.add(id);
@@ -120,6 +126,7 @@ window.addEventListener('hashchange',()=>{
     schedule();
 });
 schedule();
+
 
 
 
