@@ -9,7 +9,7 @@
   <a href="LICENSE"><img alt="GPL version 3" src="https://img.shields.io/badge/license-GPLv3-6984aa?style=flat-square"></a>
 </p>
 
-![Four illustrated movie posters with personal scores from 9 to 7.2](docs/posters.png)
+![Four illustrated movie posters with personal scores from 9 to 7.2](docs/poster-badges.png)
 
 <p align="center"><a href="#installation"><strong>Install in Jellyfin</strong></a> &nbsp; · &nbsp; <a href="#rate-a-title">Rate a title</a> &nbsp; · &nbsp; <a href="#explore-your-library">Explore your library</a> &nbsp; · &nbsp; <a href="#moving-ratings">Import and export</a></p>
 

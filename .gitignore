@@ -1,6 +1,9 @@
+# Build output
 **/bin/
 **/obj/
 dist/
+
+# Local editor and operating system files
 .vs/
 *.user
 .DS_Store
