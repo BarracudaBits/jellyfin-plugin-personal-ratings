@@ -15,6 +15,8 @@
 
 Personal Ratings saves your scores for **movies, series and episodes** in your Jellyfin account. Everyone on the server can choose their own scoring steps, colors and poster badges. The plugin works with **standard Jellyfin Web** and **ElegantFin** without extra CSS.
 
+**AI-assisted development** · I used OpenAI Codex to write plugin code, refine the rating controls and prepare this guide.
+
 ## Installation
 
 **[Download Personal Ratings 1.0.3.0](https://github.com/BarracudaBits/jellyfin-plugin-personal-ratings/releases/tag/v1.0.3.0)** or install it directly from the Jellyfin catalog.
