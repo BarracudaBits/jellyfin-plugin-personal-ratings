@@ -1,9 +1,9 @@
 <h1 align="center">Personal Ratings for Jellyfin</h1>
 
-<p align="center"><strong>Rate a film in tenths, spot your favorites on the shelf and find your next rewatch.</strong></p>
+<p align="center"><strong>Compare your score with the community rating and find the films you rated highest.</strong></p>
 
 <p align="center">
-  <a href="#installation"><img alt="Jellyfin catalog 1.0.3" src="https://img.shields.io/badge/catalog-1.0.3-77ded6?style=flat-square"></a>
+  <a href="#installation"><img alt="Jellyfin catalog 1.0.3.0" src="https://img.shields.io/badge/catalog-1.0.3.0-77ded6?style=flat-square"></a>
   <img alt="Jellyfin Web 12" src="https://img.shields.io/badge/Jellyfin_Web-12-9484ed?style=flat-square">
   <img alt="English and German" src="https://img.shields.io/badge/languages-EN_%C2%B7_DE-ffce61?style=flat-square">
   <a href="LICENSE"><img alt="GPL version 3" src="https://img.shields.io/badge/license-GPLv3-6984aa?style=flat-square"></a>
@@ -17,7 +17,7 @@ Personal Ratings saves your scores for **movies, series and episodes** in your J
 
 ## Installation
 
-**Already using Personal Ratings?** Keep your existing repository URL. Update Personal Ratings to **1.0.3** in Jellyfin, restart the server and reload the web client. This update fixes the Disable and Uninstall actions and matches the header tooltip to Jellyfin. If either action failed on an earlier version, update first and restart Jellyfin before trying again. The catalog displays **1.0.3.0** because Jellyfin matches all four assembly version components.
+**Already installed?** Keep the same repository URL. If you have an earlier version, update to **1.0.3.0** and restart Jellyfin. If you installed the original 1.0.3.0 build without artwork, Jellyfin may skip a same-version update. Back up your installation, stop the server and extract the revised ZIP into the existing plugin folder. Restart Jellyfin and reload the web client.
 
 Copy the repository URL into Jellyfin. You only need to add it once.
 
@@ -35,11 +35,13 @@ https://raw.githubusercontent.com/BarracudaBits/jellyfin-plugin-personal-ratings
 <details>
 <summary><strong>Manual installation and downloads</strong></summary>
 
-Download the [plugin ZIP](https://raw.githubusercontent.com/BarracudaBits/jellyfin-plugin-personal-ratings/3fd7bfbc286a6545cb9f2ae34bd1397601d575da/packages/Personal-Ratings-1.0.3.zip) and [SHA-256 checksum](https://raw.githubusercontent.com/BarracudaBits/jellyfin-plugin-personal-ratings/3fd7bfbc286a6545cb9f2ae34bd1397601d575da/packages/Personal-Ratings-1.0.3.zip.sha256). Stop Jellyfin. Create `Personal Ratings_1.0.3.0` inside the server’s plugins directory and extract the ZIP directly into it. The DLL, LICENSE and meta.json should sit together. Restart Jellyfin and refresh the browser.
+Download the [plugin ZIP](https://raw.githubusercontent.com/BarracudaBits/jellyfin-plugin-personal-ratings/c29875cc14c483883e107518ac77c663dfcb7fd1/packages/Personal-Ratings-1.0.3.0.zip) and [SHA-256 checksum](https://raw.githubusercontent.com/BarracudaBits/jellyfin-plugin-personal-ratings/c29875cc14c483883e107518ac77c663dfcb7fd1/packages/Personal-Ratings-1.0.3.0.zip.sha256). Stop Jellyfin. Create `Personal Ratings_1.0.3.0` inside the server’s plugins directory and extract the ZIP directly into it. The DLL, personal-ratings.png, LICENSE and meta.json should sit together. Restart Jellyfin and refresh the browser.
 
 </details>
 
 ## Rate a title
+
+The **gold star** on the title page shows your score. In ElegantFin, the community star has a blue-green gradient.
 
 In this example, the community gave *Northlight* **7.3**. Your gold star shows **9**. Enter **8.5** and choose **Save** to change your score. The community rating stays the same.
 
@@ -54,7 +56,9 @@ In this example, the community gave *Northlight* **7.3**. Your gold star shows *
 
 ## Explore your library
 
-Open the header star and choose **Library**. Looking for a film you loved? Set the minimum to **8**, sort by **Highest first** and choose **Apply**. For a shorter list, choose **Top 10**. Expand the distribution to see how often you use each score.
+![The outline star in the Jellyfin header opens Personal Ratings](docs/toolbar.png)
+
+Open the **outline star** in the header and choose **Library**. Looking for a film you loved? Set the minimum to **8**, sort by **Highest first** and choose **Apply**. For a shorter list, choose **Top 10**. Expand the distribution to see how often you use each score.
 
 ![The Library panel ranks four sample films and shows their rating distribution](docs/library.png)
 
@@ -63,7 +67,7 @@ Filters, statistics and sorting run inside the Personal Ratings panel. Your usua
 <details>
 <summary><strong>Customize your stars and poster badges</strong></summary>
 
-Open **Settings** to choose a corner, change the star color or show only the number. Keep badges visible, reveal them on hover or keyboard focus, or switch them off. Touch-only screens show hover badges continuously. The interface follows the web client language with English and German overrides.
+New accounts start with badges in the **top-left corner**. Existing preferences are preserved. Open **Settings** to choose a corner, change the star color or show only the number. Keep badges visible, reveal them on hover or keyboard focus, or switch them off. Touch-only screens show hover badges continuously. The interface follows the web client language with English and German overrides.
 
 ![Settings for scoring steps, badge placement, display style, theme and language](docs/settings.png)
 
@@ -101,7 +105,7 @@ node --test tests/transfer.test.js
 ./package.ps1
 ```
 
-To build a Jellyfin catalog, supply the permanent HTTP(S) directory URL as `-BaseUrl`. Serve the generated ZIP and manifest together at that location. Avoid temporary package sources on another PC. The catalog checksum uses Jellyfin's MD5 field. A separate SHA-256 file is included for download verification.
+To build a Jellyfin catalog, supply the permanent HTTP(S) directory URL as `-BaseUrl`. Serve the generated ZIP, PNG and manifest together at that location. Avoid temporary package sources on another PC. The catalog checksum uses Jellyfin's MD5 field. A separate SHA-256 file is included for download verification.
 
 Plugin ID · `8f589e59-b89d-4fab-9b0b-3ee2dd4aa81f`
 

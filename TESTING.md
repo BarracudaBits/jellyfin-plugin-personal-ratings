@@ -19,10 +19,14 @@ Tested with the Windows x64 distribution of Jellyfin Server 12.4.0, its bundled 
 
 The large ranking check is an in-memory algorithm test. It is not a NAS load test. Series, episodes, alternate Jellyfin releases, third-party client shells, real touch hardware and a production upgrade were not verified end to end. Tests used sample CSV data, not live third-party accounts. The checks under tests/ are offline logic checks after dependency restore.
 
-## 1.0.3 update
+## 1.0.3.0 update
 
 Jellyfin Server 12.4 returned HTTP 404 for versioned disable and uninstall calls when the installed package had three version components and the loaded assembly reported four. The package builder now checks exact equality before creating the archive.
 
-With the 1.0.3 ZIP installed locally, Jellyfin reported 1.0.3.0. The disable request succeeded and the disabled state persisted across restart. Re-enabling succeeded. Uninstall succeeded from both active and disabled states. After restart the plugin was absent from the plugin list and its installation directory was gone.
+With the original 1.0.3.0 ZIP installed locally, Jellyfin reported 1.0.3.0. The disable request succeeded and the disabled state persisted across restart. Re-enabling succeeded. Uninstall succeeded from both active and disabled states. After restart the plugin was absent from the plugin list and its installation directory was gone.
 
 The header star and cast button had matching hover backgrounds in stock Jellyfin Web and ElegantFin. The Personal Ratings tooltip appeared below the star. The button opened the panel at 375 and 1280 pixels.
+
+## 1.0.3.0 artwork revision
+
+On Jellyfin 12.4 the installed plugin reported HasImage=true. Its image endpoint returned HTTP 200 and a byte-for-byte match to the bundled PNG. A profile without saved preferences returned top-left. All nine .NET checks passed.
