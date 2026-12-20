@@ -43,7 +43,7 @@ dialog.pr-window.pr-picker{width:min(336px,96vw);padding:14px}
 .pr-window [role=status]:empty{display:none}
 .pr-window [role=status]{padding-top:8px}
 .pr-window .preview{max-height:32vh;overflow:auto}
-button.pr-launch,button.pr-mark{appearance:none;display:inline-flex!important;align-items:center;justify-content:center;gap:.22em;padding:0 .25em;border:0;background:transparent;color:inherit;font:inherit;line-height:1.25;vertical-align:middle;border-radius:6px;white-space:nowrap;box-shadow:none}
+:where(button.pr-launch),button.pr-mark{appearance:none;display:inline-flex!important;align-items:center;justify-content:center;gap:.22em;padding:0 .25em;border:0;background:transparent;color:inherit;font:inherit;line-height:1.25;vertical-align:middle;border-radius:6px;white-space:nowrap;box-shadow:none}
 button.pr-launch {
     align-self:center;
     flex-shrink:0;
@@ -61,7 +61,21 @@ button.pr-launch svg {
     stroke-width:1.85;
     stroke-linejoin:round;
 }
-button.pr-launch:hover { background:color-mix(in srgb,currentColor 9%,transparent) }
+button.pr-launch .pr-tip {
+    position:fixed;
+    z-index:1500;
+    visibility:hidden;
+    pointer-events:none;
+    background:rgba(97,97,97,.92);
+    color:white;
+    font:500 .6875rem/1.35 "Noto Sans",sans-serif;
+    letter-spacing:normal;
+    text-transform:none;
+    padding:4px 8px;
+    border-radius:4px;
+    white-space:nowrap;
+}
+button.pr-launch .pr-tip.pr-shown { visibility:visible }
 button.pr-mark:focus-visible,button.pr-launch:focus-visible{outline:2px solid currentColor}
 .pr-star{color:var(--pr-color,#ffce61);font:1.14em/1 Arial,sans-serif;display:inline-block;text-shadow:0 1px 2px #0006}
 button.pr-poster{position:absolute!important;z-index:8;background:#07101de8;color:#fff;padding:4px 7px;font:600 14px/1.3 system-ui,sans-serif}

@@ -74,7 +74,7 @@ function sync(){
     if(!s.ui)return;
     const p=s.profile.Preferences;
     const header=document.querySelector('header a[href*="#/search"]')?.parentElement || document.querySelector('.headerRight');
-    if(header&&!header.querySelector('.pr-launch'))header.prepend(launch(()=>s.ui.open()));
+    if(header&&!header.querySelector('.pr-launch'))header.prepend(launch(()=>s.ui.open(),header.querySelector('a.MuiIconButton-root[href*="#/search"]')));
     const missing=new Set();
     function attach(host,id,poster){
         if(!host||!/^[a-f0-9]{32}$/.test(id))return;

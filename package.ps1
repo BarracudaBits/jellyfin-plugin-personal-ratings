@@ -3,7 +3,14 @@ $ErrorActionPreference='Stop'
 Set-Location $PSScriptRoot
 $meta=Get-Content meta.json -Raw|ConvertFrom-Json
 $null=New-Item -ItemType Directory -Force -Path $OutDir
-$archive="Personal-Ratings-$($meta.version).zip"
+# Jellyfin looks up disable and uninstall requests by the exact assembly version.
+$dll='src/bin/Release/net10.0/BarracudaBits.PersonalRatings.dll'
+$assemblyVersion=[Reflection.AssemblyName]::GetAssemblyName((Resolve-Path $dll).Path).Version
+if ($meta.version -ne $assemblyVersion.ToString()) {
+    throw "Jellyfin metadata version $($meta.version) must match assembly version $assemblyVersion"
+}
+$displayVersion=if ($assemblyVersion.Revision -eq 0) { $assemblyVersion.ToString(3) } else { $assemblyVersion.ToString() }
+$archive="Personal-Ratings-$displayVersion.zip"
 $zip=Join-Path $OutDir $archive
 Compress-Archive -LiteralPath 'src/bin/Release/net10.0/BarracudaBits.PersonalRatings.dll','LICENSE','meta.json' -DestinationPath $zip -Force
 $hash=(Get-FileHash $zip -Algorithm SHA256).Hash

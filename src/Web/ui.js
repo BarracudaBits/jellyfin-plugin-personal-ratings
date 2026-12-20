@@ -39,7 +39,7 @@ export function mark(p,item,action,cls='') {
     b.setAttribute('aria-label',b.title);
     return b;
 }
-export function launch(open){
+export function launch(open,reference){
     const ns='http://www.w3.org/2000/svg';
     const icon=document.createElementNS(ns,'svg');
     icon.setAttribute('viewBox','0 0 24 24');
@@ -49,8 +49,36 @@ export function launch(open){
     icon.append(outline);
     const b=btn(icon,open,'pr-launch');
     b.setAttribute('aria-haspopup','dialog');
-    b.title='Personal Ratings';
-    b.setAttribute('aria-label',b.title);
+    b.setAttribute('aria-label','Personal Ratings');
+    // Reuse the current toolbar's theme rules without copying its state or events.
+    if(reference?.classList.contains('MuiIconButton-root')){
+        for(const name of reference.classList){
+            if(/^(MuiButtonBase-root|MuiIconButton-.*|css-.*)$/.test(name))b.classList.add(name);
+        }
+    }
+    const tip=el('span','pr-tip','Personal Ratings');
+    tip.setAttribute('aria-hidden','true');
+    b.append(tip);
+    let timer;
+    function hide(){
+        clearTimeout(timer);
+        tip.classList.remove('pr-shown');
+    }
+    function show(){
+        hide();
+        timer=setTimeout(()=>{
+            if(!b.isConnected || !b.matches(':hover,:focus-visible'))return;
+            const r=b.getBoundingClientRect();
+            const x=Math.max(6,Math.min(innerWidth-tip.offsetWidth-6,r.left+(r.width-tip.offsetWidth)/2));
+            tip.style.left=Math.round(x)+'px';
+            tip.style.top=Math.round(r.bottom+14)+'px';
+            tip.classList.add('pr-shown');
+        },100);
+    }
+    b.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')show()});
+    b.addEventListener('focus',()=>{if(b.matches(':focus-visible'))show()});
+    for(const event of ['pointerleave','pointerdown','blur','click'])b.addEventListener(event,hide);
+    b.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
     return b;
 }
 
