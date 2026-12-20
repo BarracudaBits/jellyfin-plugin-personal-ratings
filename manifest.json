@@ -8,6 +8,14 @@
     "description": "Rate movies, series and episodes, filter your collection and customize your poster badges.",
     "versions": [
       {
+        "version": "1.0.1",
+        "targetAbi": "12.0.0.0",
+        "changelog": "Match the native rating star, align detail scores and improve mobile spacing.",
+        "timestamp": "2026-12-20T00:01:36Z",
+        "sourceUrl": "https://raw.githubusercontent.com/BarracudaBits/jellyfin-plugin-personal-ratings/342751d5ebbeea44b61339992b178a209ef4b3b7/packages/Personal-Ratings-1.0.1.zip",
+        "checksum": "51c7689c29da15c64482ee13be5dece6"
+      },
+      {
         "version": "1.0.0",
         "targetAbi": "12.0.0.0",
         "changelog": "First standalone build with per-user settings, filters, statistics and CSV preview.",
