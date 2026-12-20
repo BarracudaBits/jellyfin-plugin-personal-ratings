@@ -45,7 +45,7 @@ The **gold star** on the title page shows your score. In ElegantFin, the communi
 
 In this example, the community gave *Northlight* **7.3**. Your gold star shows **9**. Enter **8.5** and choose **Save** to change your score. The community rating stays the same.
 
-![Northlight at dusk with the Personal Ratings menu open and 8.5 ready to save](docs/northlight.png)
+![Northlight at dusk with the Personal Ratings menu open and 8.5 ready to save](docs/northlight-ratings.png)
 
 | Action | How it works |
 | --- | --- |
