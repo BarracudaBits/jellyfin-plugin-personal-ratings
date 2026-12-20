@@ -8,6 +8,14 @@
     "description": "Rate movies, series and episodes, filter your collection and customize your poster badges.",
     "versions": [
       {
+        "version": "1.0.3.0",
+        "targetAbi": "12.0.0.0",
+        "changelog": "Fix disable and uninstall in Jellyfin by matching the package and assembly versions. Match the toolbar hover style and show a Personal Ratings tooltip.",
+        "timestamp": "2026-12-20T00:19:50Z",
+        "sourceUrl": "https://raw.githubusercontent.com/BarracudaBits/jellyfin-plugin-personal-ratings/3fd7bfbc286a6545cb9f2ae34bd1397601d575da/packages/Personal-Ratings-1.0.3.zip",
+        "checksum": "3c0b21a8b2d45a037a761524770ba4a6"
+      },
+      {
         "version": "1.0.2",
         "targetAbi": "12.0.0.0",
         "changelog": "Use a smaller outline star in the header, aligned with the Jellyfin toolbar. The gold rating star on title pages stays unchanged.",

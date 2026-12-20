@@ -3,7 +3,7 @@
 <p align="center"><strong>Rate a film in tenths, spot your favorites on the shelf and find your next rewatch.</strong></p>
 
 <p align="center">
-  <a href="#installation"><img alt="Jellyfin catalog 1.0.2" src="https://img.shields.io/badge/catalog-1.0.2-77ded6?style=flat-square"></a>
+  <a href="#installation"><img alt="Jellyfin catalog 1.0.3" src="https://img.shields.io/badge/catalog-1.0.3-77ded6?style=flat-square"></a>
   <img alt="Jellyfin Web 12" src="https://img.shields.io/badge/Jellyfin_Web-12-9484ed?style=flat-square">
   <img alt="English and German" src="https://img.shields.io/badge/languages-EN_%C2%B7_DE-ffce61?style=flat-square">
   <a href="LICENSE"><img alt="GPL version 3" src="https://img.shields.io/badge/license-GPLv3-6984aa?style=flat-square"></a>
@@ -17,7 +17,7 @@ Personal Ratings saves your scores for **movies, series and episodes** in your J
 
 ## Installation
 
-**Already using Personal Ratings?** Keep your existing repository URL. Update Personal Ratings to **1.0.2** in Jellyfin, restart the server and reload the web client. The smaller outline star in the header opens your library. The gold star on a title page still shows your score.
+**Already using Personal Ratings?** Keep your existing repository URL. Update Personal Ratings to **1.0.3** in Jellyfin, restart the server and reload the web client. This update fixes the Disable and Uninstall actions and matches the header tooltip to Jellyfin. If either action failed on an earlier version, update first and restart Jellyfin before trying again. The catalog displays **1.0.3.0** because Jellyfin matches all four assembly version components.
 
 Copy the repository URL into Jellyfin. You only need to add it once.
 
@@ -35,7 +35,7 @@ https://raw.githubusercontent.com/BarracudaBits/jellyfin-plugin-personal-ratings
 <details>
 <summary><strong>Manual installation and downloads</strong></summary>
 
-Download the [plugin ZIP](https://raw.githubusercontent.com/BarracudaBits/jellyfin-plugin-personal-ratings/c60ca6e4fb6718dc214cce3c23fb09965d900116/packages/Personal-Ratings-1.0.2.zip) and [SHA-256 checksum](https://raw.githubusercontent.com/BarracudaBits/jellyfin-plugin-personal-ratings/c60ca6e4fb6718dc214cce3c23fb09965d900116/packages/Personal-Ratings-1.0.2.zip.sha256). Stop Jellyfin. Create `Personal Ratings_1.0.2` inside the server’s plugins directory and extract the ZIP directly into it. The DLL, LICENSE and meta.json should sit together. Restart Jellyfin and refresh the browser.
+Download the [plugin ZIP](https://raw.githubusercontent.com/BarracudaBits/jellyfin-plugin-personal-ratings/3fd7bfbc286a6545cb9f2ae34bd1397601d575da/packages/Personal-Ratings-1.0.3.zip) and [SHA-256 checksum](https://raw.githubusercontent.com/BarracudaBits/jellyfin-plugin-personal-ratings/3fd7bfbc286a6545cb9f2ae34bd1397601d575da/packages/Personal-Ratings-1.0.3.zip.sha256). Stop Jellyfin. Create `Personal Ratings_1.0.3.0` inside the server’s plugins directory and extract the ZIP directly into it. The DLL, LICENSE and meta.json should sit together. Restart Jellyfin and refresh the browser.
 
 </details>
 
