@@ -10,34 +10,10 @@
       {
         "version": "1.0.3.0",
         "targetAbi": "12.0.0.0",
-        "changelog": "Fix plugin management, match the toolbar hover style, add plugin artwork and default new poster badges to the top left.",
+        "changelog": "Personal scores for movies, series and episodes, customizable badges, ranked lists, statistics and CSV import and export.",
         "timestamp": "2026-12-20T00:27:21Z",
         "sourceUrl": "https://raw.githubusercontent.com/BarracudaBits/jellyfin-plugin-personal-ratings/c29875cc14c483883e107518ac77c663dfcb7fd1/packages/Personal-Ratings-1.0.3.0.zip",
         "checksum": "9e3dc949a7d24ef269315dcd8fe0ebef"
-      },
-      {
-        "version": "1.0.2",
-        "targetAbi": "12.0.0.0",
-        "changelog": "Use a smaller outline star in the header, aligned with the Jellyfin toolbar. The gold rating star on title pages stays unchanged.",
-        "timestamp": "2026-12-20T00:10:55Z",
-        "sourceUrl": "https://raw.githubusercontent.com/BarracudaBits/jellyfin-plugin-personal-ratings/c60ca6e4fb6718dc214cce3c23fb09965d900116/packages/Personal-Ratings-1.0.2.zip",
-        "checksum": "1b1e1803484ba82da810979d06f1cc94"
-      },
-      {
-        "version": "1.0.1",
-        "targetAbi": "12.0.0.0",
-        "changelog": "Match the native rating star, align detail scores and improve mobile spacing.",
-        "timestamp": "2026-12-20T00:01:36Z",
-        "sourceUrl": "https://raw.githubusercontent.com/BarracudaBits/jellyfin-plugin-personal-ratings/342751d5ebbeea44b61339992b178a209ef4b3b7/packages/Personal-Ratings-1.0.1.zip",
-        "checksum": "51c7689c29da15c64482ee13be5dece6"
-      },
-      {
-        "version": "1.0.0",
-        "targetAbi": "12.0.0.0",
-        "changelog": "First standalone build with per-user settings, filters, statistics and CSV preview.",
-        "timestamp": "2026-12-19T23:37:00Z",
-        "sourceUrl": "https://github.com/BarracudaBits/jellyfin-plugin-personal-ratings/releases/download/v1.0.0/Personal-Ratings-1.0.0.zip",
-        "checksum": "ed177a9cd577693890955bf8c01f2057"
       }
     ],
     "imageUrl": "https://raw.githubusercontent.com/BarracudaBits/jellyfin-plugin-personal-ratings/c29875cc14c483883e107518ac77c663dfcb7fd1/personal-ratings.png"

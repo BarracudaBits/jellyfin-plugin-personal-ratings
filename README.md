@@ -17,7 +17,7 @@ Personal Ratings saves your scores for **movies, series and episodes** in your J
 
 ## Installation
 
-**Already installed?** Keep the same repository URL. If you have an earlier version, update to **1.0.3.0** and restart Jellyfin. If you installed the original 1.0.3.0 build without artwork, Jellyfin may skip a same-version update. Back up your installation, stop the server and extract the revised ZIP into the existing plugin folder. Restart Jellyfin and reload the web client.
+**[Download Personal Ratings 1.0.3.0](https://github.com/BarracudaBits/jellyfin-plugin-personal-ratings/releases/tag/v1.0.3.0)** or install it directly from the Jellyfin catalog.
 
 Copy the repository URL into Jellyfin. You only need to add it once.
 
