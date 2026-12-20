@@ -3,12 +3,12 @@
   "name": "Personal Ratings",
   "owner": "BarracudaBits",
   "category": "General",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "targetAbi": "12.0.0.0",
-  "timestamp": "2026-12-20T00:01:36Z",
+  "timestamp": "2026-12-20T00:10:55Z",
   "overview": "Private ratings, ranked lists and CSV tools for Jellyfin Web.",
   "description": "Rate movies, series and episodes, filter your collection and customize your poster badges.",
-  "changelog": "Match the native rating star, align detail scores and improve mobile spacing.",
+  "changelog": "Use a smaller outline star in the header, aligned with the Jellyfin toolbar. The gold rating star on title pages stays unchanged.",
   "assemblies": [
     "BarracudaBits.PersonalRatings.dll"
   ],

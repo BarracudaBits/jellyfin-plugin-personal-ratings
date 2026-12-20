@@ -39,8 +39,16 @@ export function mark(p,item,action,cls='') {
     b.setAttribute('aria-label',b.title);
     return b;
 }
-export function launch(p,open){
-    const b=btn(star(p),open,'pr-launch');
+export function launch(open){
+    const ns='http://www.w3.org/2000/svg';
+    const icon=document.createElementNS(ns,'svg');
+    icon.setAttribute('viewBox','0 0 24 24');
+    icon.setAttribute('aria-hidden','true');
+    const outline=document.createElementNS(ns,'path');
+    outline.setAttribute('d','M12 2.5 15 8.7 22 9.7 17 14.6 18.2 21.5 12 18.2 5.8 21.5 7 14.6 2 9.7 9 8.7Z');
+    icon.append(outline);
+    const b=btn(icon,open,'pr-launch');
+    b.setAttribute('aria-haspopup','dialog');
     b.title='Personal Ratings';
     b.setAttribute('aria-label',b.title);
     return b;
@@ -275,6 +283,3 @@ export function interfaceFor(profile,request,update,refresh,details){
     }
     return {picker,open};
 }
-
-
-
