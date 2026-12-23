@@ -8,6 +8,14 @@
     "description": "Rate movies, series and episodes, filter your collection and customize your poster badges.",
     "versions": [
       {
+        "version": "1.0.4.0",
+        "targetAbi": "12.0.0.0",
+        "changelog": "Sort movies by personal rating in Jellyfin Web and scroll the panel below its fixed header and tabs.",
+        "timestamp": "2026-12-23T13:15:34Z",
+        "sourceUrl": "https://raw.githubusercontent.com/BarracudaBits/jellyfin-plugin-personal-ratings/d68e966b7824e208f8ac06edde77ea544b7c37bf/packages/Personal-Ratings-1.0.4.0.zip",
+        "checksum": "197e692af4f54c5fe1d0bcd50ca773ad"
+      },
+      {
         "version": "1.0.3.0",
         "targetAbi": "12.0.0.0",
         "changelog": "Personal scores for movies, series and episodes, customizable badges, ranked lists, statistics and CSV import and export.",
