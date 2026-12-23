@@ -3,7 +3,7 @@
 <p align="center"><strong>Compare your score with the community rating and find the films you rated highest.</strong></p>
 
 <p align="center">
-  <a href="#installation"><img alt="Jellyfin catalog 1.0.3.0" src="https://img.shields.io/badge/catalog-1.0.3.0-77ded6?style=flat-square"></a>
+  <a href="#installation"><img alt="Jellyfin catalog 1.0.4.0" src="https://img.shields.io/badge/catalog-1.0.4.0-77ded6?style=flat-square"></a>
   <img alt="Jellyfin Web 12" src="https://img.shields.io/badge/Jellyfin_Web-12-9484ed?style=flat-square">
   <img alt="English and German" src="https://img.shields.io/badge/languages-EN_%C2%B7_DE-ffce61?style=flat-square">
   <a href="LICENSE"><img alt="GPL version 3" src="https://img.shields.io/badge/license-GPLv3-6984aa?style=flat-square"></a>
@@ -19,7 +19,7 @@ Personal Ratings saves your scores for **movies, series and episodes** in your J
 
 ## Installation
 
-**[Download Personal Ratings 1.0.3.0](https://github.com/BarracudaBits/jellyfin-plugin-personal-ratings/releases/tag/v1.0.3.0)** or install it directly from the Jellyfin catalog.
+**[Download Personal Ratings 1.0.4.0](https://github.com/BarracudaBits/jellyfin-plugin-personal-ratings/releases/tag/v1.0.4.0)** or install it directly from the Jellyfin catalog.
 
 Copy the repository URL into Jellyfin. You only need to add it once.
 
@@ -37,7 +37,7 @@ https://raw.githubusercontent.com/BarracudaBits/jellyfin-plugin-personal-ratings
 <details>
 <summary><strong>Manual installation and downloads</strong></summary>
 
-Download the [plugin ZIP](https://raw.githubusercontent.com/BarracudaBits/jellyfin-plugin-personal-ratings/c29875cc14c483883e107518ac77c663dfcb7fd1/packages/Personal-Ratings-1.0.3.0.zip) and [SHA-256 checksum](https://raw.githubusercontent.com/BarracudaBits/jellyfin-plugin-personal-ratings/c29875cc14c483883e107518ac77c663dfcb7fd1/packages/Personal-Ratings-1.0.3.0.zip.sha256). Stop Jellyfin. Create `Personal Ratings_1.0.3.0` inside the server’s plugins directory and extract the ZIP directly into it. The DLL, personal-ratings.png, LICENSE and meta.json should sit together. Restart Jellyfin and refresh the browser.
+Download the [plugin ZIP](https://raw.githubusercontent.com/BarracudaBits/jellyfin-plugin-personal-ratings/8fdfb244f8f91db273c7369a4db4cb2d98c59574/packages/Personal-Ratings-1.0.4.0.zip) and [SHA-256 checksum](https://raw.githubusercontent.com/BarracudaBits/jellyfin-plugin-personal-ratings/8fdfb244f8f91db273c7369a4db4cb2d98c59574/packages/Personal-Ratings-1.0.4.0.zip.sha256). Stop Jellyfin. Create `Personal Ratings_1.0.4.0` inside the server’s plugins directory and extract the ZIP directly into it. The DLL, personal-ratings.png, LICENSE and meta.json should sit together. Restart Jellyfin and refresh the browser.
 
 </details>
 
@@ -58,13 +58,21 @@ In this example, the community gave *Northlight* **7.3**. Your gold star shows *
 
 ## Explore your library
 
+### Sort movies by your personal rating
+
+In Jellyfin Web, open the **Movies** tab of your movie library and choose **Sort → Personal rating**. The first click puts your highest scores first. Choose **Personal rating** again to reverse the order. In **folder view**, choose **Personal rating** from the **Sort by** dropdown and set the direction with **Sort order**.
+
+Jellyfin uses the scores saved under your account. The order applies across all pages of the filtered results. Tied scores are ordered by title, and unrated movies appear last in either direction.
+
+### Filter your scores and see your Top 10
+
 ![The outline star in the Jellyfin header opens Personal Ratings](docs/toolbar.png)
 
 Open the **outline star** in the header and choose **Library**. Looking for a film you loved? Set the minimum to **8**, sort by **Highest first** and choose **Apply**. For a shorter list, choose **Top 10**. Expand the distribution to see how often you use each score.
 
 ![The Library panel ranks four sample films and shows their rating distribution](docs/library-panel.png)
 
-Filters, statistics and sorting run inside the Personal Ratings panel. Your usual Jellyfin library order stays as you left it.
+The panel has its own filters and sort order. You can explore your Top 10 here and return to the same view in your movie library.
 
 <details>
 <summary><strong>Customize your stars and poster badges</strong></summary>

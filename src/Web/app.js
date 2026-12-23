@@ -1,4 +1,6 @@
 import {interfaceFor,launch,mark} from './ui.js';
+import {installMovieSort} from './movie-sort.js';
+import {translate} from './dictionary.js';
 
 const css=document.createElement('link');
 css.rel='stylesheet';
@@ -15,6 +17,7 @@ function remove(){
     document.querySelectorAll('.pr-mark[data-pr],.pr-launch').forEach(n=>n.remove());
 }
 function reset(){
+    session?.sort?.dispose();
     session?.abort.abort();
     session=null;remove();
     document.querySelectorAll('dialog.pr-window').forEach(d=>d.close());
@@ -28,6 +31,7 @@ function account(){
 }
 function start({url,key,api}){
     const s=session={key,abort:new AbortController(),cache:new Map(),pending:new Set(),generation:0};
+    s.sort=installMovieSort(api,()=>translate(s.profile?.Preferences.Language || 'auto')('personalOrder'));
     async function request(path,method='GET',body){
         if(s!==session || account()?.key!==key)throw Error('session');
         const headers={Authorization:'MediaBrowser Token="'+api.accessToken()+'"'};
@@ -71,6 +75,7 @@ function sync(){
     if(!info||/dashboard|configurationpage|login|wizard|selectserver|videoosd/i.test(location.hash)){if(session)reset();return}
     if(!session){start(info);return}
     const s=session;
+    s.sort.sync();
     if(!s.ui)return;
     const p=s.profile.Preferences;
     const header=document.querySelector('header a[href*="#/search"]')?.parentElement || document.querySelector('.headerRight');

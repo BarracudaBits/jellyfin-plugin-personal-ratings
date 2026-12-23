@@ -95,7 +95,7 @@ function light(p){
 export function interfaceFor(profile,request,update,refresh,details){
     const p=profile.Preferences,t=translate(p.Language);
     function windowFor(title,small=false){
-        const d=el('dialog','pr-window'+(light(p)?' pr-light':'')+(small?' pr-picker':''));
+        const d=el('dialog','pr-window pr-panel'+(light(p)?' pr-light':'')+(small?' pr-picker':''));
         const close=btn('×',()=>d.close());
         close.setAttribute('aria-label',t('close'));
         d.setAttribute('aria-label',title);
@@ -146,9 +146,10 @@ export function interfaceFor(profile,request,update,refresh,details){
         };
         const grid=div('scale');
         for(let i=10;i>=1;i--) grid.append(btn(i,()=>save(String(i)),item.Score===i?'active':''));
-        d.append(grid,div('adjust',btn('−',()=>move(-1)),field,btn('+',()=>move(1)),btn(t('save'),apply,'active')),
+        const content=div('pr-scroll',grid,div('adjust',btn('−',()=>move(-1)),field,btn('+',()=>move(1)),btn(t('save'),apply,'active')),
             el('small','',t('Step')+' '+p.Step+' · 1–10'),message);
-        if(item.Score!=null)d.append(btn(t('clear'),()=>save(null),'clear'));
+        if(item.Score!=null)content.append(btn(t('clear'),()=>save(null),'clear'));
+        d.append(content);
         if(anchor && innerWidth>550 && innerHeight>d.offsetHeight+80){
             const r=anchor.getBoundingClientRect();
             const top=r.bottom+d.offsetHeight+12<innerHeight?r.bottom+6:r.top-d.offsetHeight-6;
@@ -157,10 +158,11 @@ export function interfaceFor(profile,request,update,refresh,details){
     }
 
     function open(tab='library'){
-        const d=windowFor('Personal Ratings'),tabs=div('tabs'),panel=div('');
+        const d=windowFor('Personal Ratings'),tabs=div('tabs'),panel=div('pr-scroll');
         d.append(tabs,panel);
         function switchTab(name){
             panel.replaceChildren();
+            panel.scrollTop=0;
             [...tabs.children].forEach(b=>b.classList.toggle('active',b.textContent===t(name)));
             if(name==='library') library(panel,d);
             if(name==='settings') settings(panel,d);

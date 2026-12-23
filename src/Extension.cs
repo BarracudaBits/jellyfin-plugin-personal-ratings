@@ -44,6 +44,7 @@ public sealed class Registration : IPluginServiceRegistrator
     {
         services.AddSingleton<IStartupFilter, WebEntry>();
         services.AddSingleton<PreferencesStore>();
+        services.Configure<Microsoft.AspNetCore.Mvc.MvcOptions>(options => options.Filters.Add(new MovieSort()));
     }
 }
 

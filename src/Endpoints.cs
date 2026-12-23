@@ -20,7 +20,7 @@ public sealed class EndpointsController(IUserManager users, ILibraryManager mana
     [AllowAnonymous, HttpGet("assets/{file}")]
     public IActionResult Asset(string file)
     {
-        if (file is not ("app.js" or "dictionary.js" or "transfer.js" or "ui.js" or "styles.css")) return NotFound();
+        if (file is not ("app.js" or "movie-sort.js" or "dictionary.js" or "transfer.js" or "ui.js" or "styles.css")) return NotFound();
         var stream = typeof(Extension).Assembly.GetManifestResourceStream(Extension.Prefix + file);
         if (stream == null) return NotFound();
         return File(stream, file.EndsWith(".js", StringComparison.Ordinal) ? "text/javascript" : "text/css");

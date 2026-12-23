@@ -7,6 +7,10 @@ dialog.pr-window {
 }
 dialog.pr-window.pr-light {--pr-bg:#fff;--pr-ink:#122236;--pr-soft:#edf3f7;--pr-muted:#44556b;--pr-edge:#b4c6d3;--pr-action:#64d5ce;color-scheme:light}
 dialog.pr-window::backdrop{background:#0009}
+dialog.pr-panel[open]{display:flex;flex-direction:column;overflow:hidden}
+.pr-panel > .head,.pr-panel > .tabs{flex:none}
+.pr-panel > .pr-scroll{min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--pr-edge) transparent;scrollbar-gutter:stable;padding-inline-end:8px}
+.pr-picker > .pr-scroll{scrollbar-gutter:auto;padding-inline-end:0}
 dialog.pr-window.pr-picker{width:min(336px,96vw);padding:14px}
 .pr-window *{box-sizing:border-box;font:inherit;line-height:1.35;letter-spacing:normal}
 .pr-window h2{font-size:19px;font-weight:650;margin:0;overflow-wrap:anywhere}
@@ -27,6 +31,9 @@ dialog.pr-window.pr-picker{width:min(336px,96vw);padding:14px}
 .pr-window .tabs button{flex:auto}
 .pr-window .fields,.pr-window .scale,.pr-window .filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:12px;margin:12px 0;align-items:end}
 .pr-window .filters{grid-template-columns:repeat(auto-fit,minmax(128px,1fr))}
+.pr-window label.row:has(> input[type=checkbox]){flex-flow:row nowrap;gap:8px;width:fit-content;max-width:100%;margin:0;cursor:pointer}
+.pr-window label.row > input[type=checkbox]{flex:0 0 19px;height:19px;padding:0}
+.pr-window .filters > label.row:has(> input[type=checkbox]){grid-column:1 / -1}
 .pr-window .scale{grid-template-columns:repeat(5,1fr);gap:5px}
 .pr-window .scale button{height:44px;padding:0;display:grid;place-items:center}
 .pr-window .adjust{display:grid;grid-template-columns:auto 1fr auto auto;gap:5px}

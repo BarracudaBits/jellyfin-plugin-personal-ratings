@@ -1,4 +1,5 @@
 const labels = {
+personalOrder:['Personal rating','Persönliche Bewertung'],
 range:['Minimum exceeds maximum.','Das Minimum ist größer als das Maximum.'],
 library:['Library','Bibliothek'], settings:['Settings','Einstellungen'], data:['Import & export','Import & Export'],
 close:['Close','Schließen'],save:['Save','Speichern'],clear:['Remove rating','Wertung entfernen'],rate:['My rating','Meine Wertung'],
